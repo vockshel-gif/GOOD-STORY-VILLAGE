@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel System Explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE minimal, calm, plain words: the user's hand sketch played as a short film
+   IDEA an explainer video built from code: one guest, one stay, scene by scene
+   PICTURE G moves through booking, walk-in, admin, check-in and rooms, QR order, alert and bill, status, checkout
+   COLOUR white (night: near black), ink lines, teal for what is happening now, amber only for staff alerts
+   TYPE Poppins 600 titles + Inter
+   LAYOUT stage like a video, caption under it, player bar, chapter list; phone: portrait stage */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1316);
+--ink:light-dark(#14181c,#eef1f3);
+--mut:light-dark(#5d676e,#9aa6ae);
+--line:light-dark(#cfd5d9,#39434a);
+--rule:light-dark(#e7ebed,#252d33);
+--acc:light-dark(#1F6F6B,#7fd1c4);
+--soft:light-dark(#eef6f5,#132a29);
+--alt:light-dark(#B45309,#f0b45a);
+--altsoft:light-dark(#fdf4e7,#2b2114)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+h1{font:600 clamp(30px,4vw,40px)/1.1 Poppins,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mut);max-width:62ch;margin:0 0 24px}
+#wrap{position:relative}
+.stage{position:relative;border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--bg);cursor:pointer}
+.stage.tall{max-width:440px;margin:0 auto}
+#sv{display:block;width:100%;height:auto}
+#sv text{font-family:Inter,system-ui,sans-serif}
+#sv .p{font-family:Poppins,system-ui,sans-serif}
+#sv .t{fill:var(--ink)}
+#sv .m{fill:var(--mut)}
+#sv .a{fill:var(--acc)}
+#sv .w{fill:var(--alt)}
+#sv .b{fill:var(--bg)}
+#sv .bx{fill:var(--bg);stroke:var(--line);stroke-width:1.6}
+#sv .bx.on{stroke:var(--ink)}
+#sv .bx.go{stroke:var(--acc);stroke-width:2.2;fill:var(--soft)}
+#sv .bx.gr{fill:var(--rule);stroke:var(--line)}
+#sv .bx.al{stroke:var(--alt);stroke-width:2.2;fill:var(--altsoft)}
+#sv .bx.fl{fill:var(--acc);stroke:var(--acc)}
+#sv .bx.wf{fill:var(--alt);stroke:var(--alt)}
+#sv .bx.dim{stroke:var(--line);fill:var(--line)}
+#sv .e{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#sv .e.on{stroke:var(--ink)}
+#sv .e.go{stroke:var(--acc);stroke-width:2.4}
+#sv .e.al{stroke:var(--alt);stroke-width:2.2}
+#sv .e.da{stroke-dasharray:5 6}
+#sv .dot{fill:var(--acc);stroke:var(--bg);stroke-width:2}
+#sv .dotw{fill:var(--alt);stroke:var(--bg);stroke-width:2}
+#sv .pl{fill:none;stroke:var(--acc);stroke-width:2}
+#sv .plw{fill:none;stroke:var(--alt);stroke-width:2}
+#sv .veil{fill:var(--bg)}
+#sv .ru{stroke:var(--line)}
+#sv .qr{fill:var(--ink)}
+#sv .qrf{fill:none;stroke:var(--ink)}
+#sv .beam{fill:var(--acc)}
+#sv .hl{fill:var(--soft)}
+.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;align-items:center;gap:10px;font:600 16px Inter,system-ui,sans-serif;min-height:52px;padding:0 22px 0 16px;border-radius:999px;border:0;background:var(--acc);color:var(--bg);cursor:pointer;box-shadow:0 6px 24px rgb(0 0 0/.18)}
+.big.show{display:inline-flex}
+.big svg{width:22px;height:22px;fill:currentColor}
+.chl{color:var(--mut);font-size:14px;font-weight:600;text-align:center;margin:18px 0 4px}
+.cap{font:500 clamp(17px,2vw,20px)/1.45 Inter,system-ui,sans-serif;text-align:center;max-width:52ch;margin:0 auto;min-height:3em;text-wrap:balance}
+@media(max-width:759px){.cap{min-height:4.4em}}
+.bar{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.bar button{font:600 15px Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;min-width:44px;cursor:pointer}
+.bar button:focus-visible,.chap button:focus-visible,.big:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#pp{background:var(--acc);border-color:var(--acc);color:var(--bg);display:grid;place-items:center;padding:0}
+#pp svg{width:20px;height:20px;fill:currentColor}
+#sp{padding:0 12px}
+.tm{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;white-space:nowrap}
+.scrub{position:relative;flex:1}
+.scrub input{width:100%;accent-color:var(--acc);margin:0;height:44px;cursor:pointer}
+.ticks{position:absolute;left:8px;right:8px;top:30px;height:6px;pointer-events:none}
+.ticks i{position:absolute;top:0;width:2px;height:6px;background:var(--line);border-radius:1px}
+h2{font:600 15px Inter,system-ui,sans-serif;color:var(--mut);margin:32px 0 10px}
+.chap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.chap{grid-template-columns:minmax(0,1fr)}}
+.chap button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:10px;min-height:46px;padding:6px 12px;cursor:pointer}
+.chap button[aria-current=step]{border-color:var(--acc);background:var(--soft)}
+.chap .n{font-weight:600;color:var(--mut);min-width:1.4em}
+.chap .nm{flex:1}
+.chap .tc{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.foot{color:var(--mut);font-size:14px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Hotel system explainer</h1>
+  <p class="sub">One guest, one stay, every part of the system. Press play or pick a chapter. It runs for about 80 seconds.</p>
+
+  <div id="wrap">
+    <div class="stage" id="stg">
+      <svg id="sv" role="img" aria-label="Animated explainer. Guest G reserves on the website or walks in, staff add walk-ins in the staff app, every reservation is saved in one database and shown in the admin panel. At check-in staff pick an available room. In the room G scans a QR code and orders food. The order alerts the cook and waiter and makes a food bill kept apart from the room bill. G follows the order status. At checkout the room bill goes to the hotel, the food bill to the restaurant, and the room becomes available again."></svg>
+      <button type="button" class="big" id="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span id="bigT">Play</span></button>
+    </div>
+    <p class="chl" id="chl"></p>
+    <p class="cap" id="cap" aria-live="polite"></p>
+    <div class="bar">
+      <button type="button" id="pp" aria-label="Pause"></button>
+      <span class="tm" id="tm">0:00 / 0:00</span>
+      <div class="scrub"><input type="range" id="rg" min="0" max="80" step="0.05" value="0" aria-label="Seek"><div class="ticks" id="tk"></div></div>
+      <button type="button" id="sp" aria-label="Playback speed">1×</button>
+    </div>
+  </div>
+
+  <h2>Chapters</h2>
+  <ol class="chap" id="chap"></ol>
+  <p class="foot">Names, rooms, prices and dates are examples.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- maths ---------- */
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ez=f=>f<.5?2*f*f:1-((-2*f+2)**2)/2;
+const k=(t,a,b)=>ez(cl((t-a)/(b-a)));
+const kl=(t,a,b)=>cl((t-a)/(b-a));
+const pp=(t,a,d=.4)=>k(t,a,a+d);
+const r1=v=>Math.round(v*10)/10;
+const seg=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const plen=p=>{let s=0;for(let i=1;i<p.length;i++)s+=seg(p[i-1],p[i]);return s};
+const along=(p,f)=>{let d=cl(f)*plen(p);for(let i=1;i<p.length;i++){const l=seg(p[i-1],p[i]);if(d<=l||i===p.length-1){const q=l?Math.min(1,d/l):1;return [p[i-1][0]+(p[i][0]-p[i-1][0])*q,p[i-1][1]+(p[i][1]-p[i-1][1])*q]}d-=l}return p[p.length-1]};
+const cut=(p,f)=>{if(f>=1)return p;let d=f*plen(p);const o=[p[0]];for(let i=1;i<p.length;i++){const l=seg(p[i-1],p[i]);if(d<=l){const q=l?d/l:0;o.push([p[i-1][0]+(p[i][0]-p[i-1][0])*q,p[i-1][1]+(p[i][1]-p[i-1][1])*q]);return o}d-=l;o.push(p[i])}return o};
+const pts=p=>p.map(q=>r1(q[0])+','+r1(q[1])).join(' ');
+const TY=(s,t,a,b)=>s.slice(0,Math.round(s.length*kl(t,a,b)));
+
+/* ---------- drawing pieces ---------- */
+const OP=o=>o<.999?` opacity="${Math.max(0,o).toFixed(2)}"`:'';
+const T=(x,y,s,o={})=>{const op=o.o??1;if(op<=.01)return '';return `<text class="${o.c||'t'}${o.p?' p':''}" x="${r1(x)}" y="${r1(y)}" text-anchor="${o.a||'middle'}" font-size="${o.sz||16}" font-weight="${o.w||600}"${OP(op)}>${s}</text>`};
+const RC=(x,y,w,h,c='bx on',rx=10,o=1)=>o<=.01?'':`<rect class="${c}" x="${r1(x-w/2)}" y="${r1(y-h/2)}" width="${r1(w)}" height="${r1(h)}" rx="${r1(rx)}"${OP(o)}/>`;
+const LN=(x,y,arr,o={})=>{const gap=o.gap??5;const H=arr.reduce((s,l)=>s+l[1],0)+gap*(arr.length-1);let yy=y-H/2,s='';for(const l of arr){s+=T(x,yy+l[1]*.8,l[0],{sz:l[1],c:l[2]||'t',w:l[3]||600,a:o.a,o:o.o});yy+=l[1]+gap}return s};
+const ND=(x,y,w,h,arr,c='bx on',o=1,rx=10)=>o<=.01?'':`<g${OP(o)}>${RC(x,y,w,h,c,rx)}${LN(x,y,arr)}</g>`;
+const PO=(x,y,p,inner)=>p<=.01?'':p>=.999?inner:`<g opacity="${p.toFixed(2)}" transform="translate(${r1(x)} ${r1(y)}) scale(${(.88+.12*p).toFixed(3)}) translate(${r1(-x)} ${r1(-y)})">${inner}</g>`;
+const GU=(x,y,r)=>r<14?`<circle class="bx fl" cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}"/>${T(x,y+r*.4,'G',{sz:r*1.1,c:'b',w:700})}`:`<circle class="bx go" cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}"/><circle class="bx go" cx="${r1(x)}" cy="${r1(y)}" r="${r1(r-5)}"/>${T(x,y+r*.3,'G',{sz:r*.8})}`;
+const PE=(x,y,r,ch,c='bx on')=>`<circle class="${c}" cx="${r1(x)}" cy="${r1(y)}" r="${r}"/>${T(x,y+r*.3,ch,{sz:r*.8})}`;
+const DBs=(x,y,w,h,arr,c='bx on',o=1)=>{if(o<=.01)return '';const l=x-w/2,r=x+w/2,t=y-h/2,b=y+h/2,ry=Math.min(9,h*.12);return `<g${OP(o)}><path class="${c}" d="M${r1(l)} ${r1(t+ry)}A${r1(w/2)} ${ry} 0 0 1 ${r1(r)} ${r1(t+ry)}V${r1(b-ry)}A${r1(w/2)} ${ry} 0 0 1 ${r1(l)} ${r1(b-ry)}Z"/><ellipse class="${c}" cx="${r1(x)}" cy="${r1(t+ry)}" rx="${r1(w/2)}" ry="${ry}"/>${LN(x,(t+2*ry+b)/2,arr)}</g>`};
+const PU=(x,y,w,h,f,rx=12)=>{if(f<=0||f>=1)return '';const g=12*f;return RC(x,y,w+2*g,h+2*g,'pl',rx+g,1-f)};
+const RING=(x,y,r0,f,c='pl',grow=22)=>f<=0||f>=1?'':`<circle class="${c}" cx="${r1(x)}" cy="${r1(y)}" r="${r1(r0+grow*f)}" opacity="${(1-f).toFixed(2)}"/>`;
+const MK={on:'mI',go:'mA',dim:'mL',al:'mW'};
+const WI=(p,f,st='go',o={})=>{if(f<=.005)return '';const q=cut(p,f),m=MK[st]||'mI',end=f>=.999&&o.arrow!==false;return `<polyline class="e ${st}${o.dash?' da':''}" points="${pts(q)}"${end?` marker-end="url(#${m})"`:''}${end&&o.two?` marker-start="url(#${m})"`:''}/>`};
+const DOT=(p,f,r=6.5,c='dot')=>{if(f<=0||f>=1)return '';const [x,y]=along(p,f);return `<circle class="${c}" cx="${r1(x)}" cy="${r1(y)}" r="${r}"/>`};
+const FLOW=(p,t,a,b,st='go',o={})=>{const f=k(t,a,b);return WI(p,f,st,o)+DOT(p,f,6.5,st==='al'?'dotw':'dot')};
+const BRW=(x,y,w,h,title,o,F)=>{if(o<=.01)return '';const l=x-w/2,t=y-h/2;return `<g${OP(o)}>${RC(x,y,w,h,'bx on',12)}<line class="ru" x1="${r1(l)}" y1="${r1(t+34)}" x2="${r1(l+w)}" y2="${r1(t+34)}" stroke-width="1.4"/>${[0,1,2].map(i=>`<circle class="bx dim" cx="${r1(l+16+i*13)}" cy="${r1(t+17)}" r="4"/>`).join('')}${T(x,t+22,title,{sz:F-3,c:'m'})}</g>`};
+const PHN=(x,y,w,h)=>`${RC(x,y,w,h,'bx on',20)}<line class="ru" x1="${r1(x-14)}" y1="${r1(y-h/2+13)}" x2="${r1(x+14)}" y2="${r1(y-h/2+13)}" stroke-width="4" stroke-linecap="round"/>`;
+const FLD=(x,y,w,h,val,ph,sz,c='bx on')=>RC(x,y,w,h,c,7)+(val?T(x-w/2+10,y+sz*.35,val,{sz,a:'start',w:500}):ph?T(x-w/2+10,y+sz*.35,ph,{sz,a:'start',w:500,c:'m'}):'');
+const BTN=(x,y,w,h,lab,on,sz)=>RC(x,y,w,h,on?'bx fl':'bx on',8)+T(x,y+sz*.35,lab,{sz,c:on?'b':'t'});
+const QB='110100101011101001101011010010111010110010100111010010110101101001011101011010010';
+const QRc=(x,y,s)=>{const n=9,m=s/n,l=x-s/2,t=y-s/2;let r='';const fin=(i,j)=>(i<3&&j<3)||(i<3&&j>5)||(i>5&&j<3);
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(fin(i,j))continue;if(QB[i*n+j]==='1')r+=`<rect class="qr" x="${r1(l+j*m)}" y="${r1(t+i*m)}" width="${r1(m+.3)}" height="${r1(m+.3)}"/>`}
+  [[0,0],[0,6],[6,0]].forEach(([i,j])=>{r+=`<rect class="qrf" x="${r1(l+j*m+m*.45)}" y="${r1(t+i*m+m*.45)}" width="${r1(m*2.1)}" height="${r1(m*2.1)}" stroke-width="${r1(m*.9)}"/><rect class="qr" x="${r1(l+j*m+m)}" y="${r1(t+i*m+m)}" width="${r1(m)}" height="${r1(m)}"/>`});
+  return RC(x,y,s+16,s+16,'bx on',8)+r};
+const ENV=(x,y)=>`${RC(x,y,34,24,'bx go',4)}<polyline class="e go" points="${r1(x-17)},${r1(y-12)} ${r1(x)},${r1(y+1)} ${r1(x+17)},${r1(y-12)}"/>`;
+const BUB=(x,y,w,h,text,sz,down,o)=>{if(o<=.01)return '';const ty=down?y+h/2:y-h/2,dy=down?10:-10;return `<g${OP(o)}>${RC(x,y,w,h,'bx on',12)}<path class="bx on" d="M${r1(x-8)} ${r1(ty)}L${r1(x)} ${r1(ty+dy)}L${r1(x+8)} ${r1(ty)}"/><rect class="veil" x="${r1(x-7)}" y="${r1(ty-1.6)}" width="14" height="3.2"/>${T(x,y+sz*.35,text,{sz,w:500})}</g>`};
+const LOCK=(x,y)=>`<circle class="bx go" cx="${x}" cy="${y}" r="21"/><rect class="bx fl" x="${x-8}" y="${y-2}" width="16" height="13" rx="2"/><path class="e go" d="M${x-5} ${y-2}V${y-6}a5 5 0 0 1 10 0V${y-2}"/>`;
+const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(${c})"/></marker>`;
+const DEFS=`<defs>${mk('mI','--ink')}${mk('mA','--acc')}${mk('mL','--line')}${mk('mW','--alt')}</defs>`;
+
+/* ---------- layouts: wide 16:9 and tall for phones ---------- */
+const LW={w:true,VW:960,VH:540,F:19,f:16,R:26};
+const LT={w:false,VW:400,VH:680,F:17,f:14.5,R:22};
+
+/* ---------- scenes ---------- */
+const SC=[
+{n:'Meet G',d:6,cap:[[0,'This is G, our guest.'],[1.4,"Let's follow G through one stay: reserve, check in, order food, check out."],[4.2,'Each step uses a different part of the system.']],
+draw(t,L){const {w,F}=L;let s='';const gx=w?480:200,gy=w?180:150,gr=w?38:34;
+  s+=PO(gx,gy,pp(t,.1,.5),GU(gx,gy,gr)+T(gx,gy+gr+F+10,'Guest',{sz:F,c:'m',w:500}));
+  const st=['Reserve','Check in','Order food','Check out'];
+  const P=w?[[180,390],[380,390],[580,390],[780,390]]:[[120,320],[120,400],[120,480],[120,560]];
+  s+=WI([P[0],P[3]],k(t,1.3,3),'on',{arrow:false});
+  P.forEach(([x,y],i)=>{const on=t>=4.2&&i===0;s+=PO(x,y,pp(t,1.5+i*.45),`<circle class="bx ${on?'fl':'on'}" cx="${x}" cy="${y}" r="10"/>`+(w?T(x,y+40,st[i],{sz:F}):T(x+28,y+F*.35,st[i],{sz:F,a:'start'})))});
+  if(t>=4.2){const f=((t-4.2)%1.3)/1.3;s+=RING(P[0][0],P[0][1],10,f)}
+  return s}},
+
+{n:'Book on the website',d:10,cap:[[0,'G books on the website: guests, dates and name.'],[3.4,'Pressing Reserve creates a reservation.'],[4.7,'The reservation is saved in the database.'],[5.9,'Straight away, a reply email goes back to G.'],[7.3,'"Thank you for reserving. Your reservation is confirmed."']],
+draw(t,L){const {w,F,f,R,VW,VH}=L;let s='';
+  const g=w?[80,280]:[200,50];
+  const b=w?{x:290,y:280,w:230,h:220}:{x:200,y:200,w:260,h:200};
+  const r=w?{x:600,y:280,w:170,h:96}:{x:200,y:385,w:230,h:72};
+  const d=w?{x:840,y:280,w:130,h:100}:{x:200,y:520,w:170,h:84};
+  const bl=b.x-b.w/2,bt=b.y-b.h/2,br=b.x+b.w/2,bb=b.y+b.h/2;
+  const pIn=w?[[g[0]+R,280],[bl,280]]:[[200,50+R],[200,bt]];
+  const pRes=w?[[br,280],[r.x-r.w/2,280]]:[[200,bb],[200,r.y-r.h/2]];
+  const pDb=w?[[r.x+r.w/2,280],[d.x-d.w/2,280]]:[[200,r.y+r.h/2],[200,d.y-d.h/2]];
+  const pRep=w?[[r.x,r.y-r.h/2],[r.x,118],[g[0],118],[g[0],280-R]]:[[r.x-r.w/2,r.y],[28,r.y],[28,50],[200-R,50]];
+  s+=WI(pIn,k(t,.4,.9));s+=FLOW(pRes,t,3.5,4.3);s+=FLOW(pDb,t,4.8,5.4);
+  const fr=k(t,5.9,7.0);s+=WI(pRep,fr);
+  s+=T(w?340:36,w?106:330,'Reply email',{sz:f-1,c:'a',a:w?'middle':'start',o:k(t,5.9,6.3)});
+  s+=PO(g[0],g[1],pp(t,0),GU(g[0],g[1],R));
+  const bo=k(t,.3,.7);
+  if(bo>0){const fw=b.w-50,fh=w?32:30,fy0=bt+60,stp=w?40:38;
+    const vals=[['2 guests','Guests',1.0,1.4],['10 to 12 Dec','Dates',1.6,2.3],['Maya Perera','Name',2.5,3.1]];
+    let q=BRW(b.x,b.y,b.w,b.h,'Book a villa',1,F);vals.forEach((v,i)=>q+=FLD(b.x,fy0+i*stp,fw,fh,TY(v[0],t,v[2],v[3]),v[1],f-1));
+    q+=BTN(b.x,fy0+3*stp+(w?8:4),fw,w?36:32,'Reserve',t>=3.3,f-1);
+    q+=w?T(b.x,bb+26,'Website',{sz:f-1,c:'m',w:500}):T(b.x-12,bb+24,'Website',{sz:f-1,c:'m',w:500,a:'end'});
+    s+=`<g${OP(bo)}>${q}</g>`}
+  s+=PO(r.x,r.y,pp(t,4.1),ND(r.x,r.y,r.w,r.h,t>=4.4?[['Reservation',F],['B-2041 · Confirmed',f-2,'a',500]]:[['Reservation',F]],'bx go'));
+  s+=PO(d.x,d.y,pp(t,4.6),DBs(d.x,d.y,d.w,d.h,t>=5.4?[['Database',F],['+1 booking',f-2,'a',500]]:[['Database',F]]));
+  s+=PU(d.x,d.y,d.w,d.h,kl(t,5.4,6.2));
+  if(fr>0&&fr<1){const [x,y]=along(pRep,fr);s+=ENV(x,y)}
+  const c=pp(t,7.2,.45);
+  if(c>0){s+=`<rect class="veil" x="0" y="0" width="${VW}" height="${VH}" opacity="${(c*.85).toFixed(2)}"/>`;
+    const cx=VW/2,cy=w?270:340,cw=w?480:360,ch=w?200:220,big=w?F+3:F+1;
+    s+=PO(cx,cy,c,RC(cx,cy,cw,ch,'bx go',16)+LN(cx,cy,[['To: Maya Perera, by email',f-1,'m',500],['Thank you for reserving.',big],['Your reservation is confirmed.',big],['10 to 12 Dec · 2 guests · B-2041',f-1,'m',500]],{gap:10}))}
+  return s}},
+
+{n:'Or walk in',d:9,cap:[[0,'Or G walks in without a booking.'],[1.6,'G asks at the front desk.'],[2.4,'Staff add the reservation in the staff app.'],[4.5,'It becomes a reservation, marked walk-in.'],[5.5,'It is saved in the same database.'],[6.9,'No reply email is needed. G is already at the desk.']],
+draw(t,L){const {w,F,f,R}=L;let s='';
+  const gy=w?280:64,g0=w?-40:-30,g1=w?170:100,gx=g0+(g1-g0)*k(t,.2,1.5);
+  const S=w?[290,280]:[300,64];
+  const ph=w?{x:460,y:280,w:160,h:260}:{x:200,y:330,w:160,h:240};
+  const r=w?{x:700,y:280,w:170,h:96}:{x:200,y:520,w:230,h:64};
+  const d=w?{x:700,y:450,w:150,h:70}:{x:200,y:625,w:170,h:66};
+  const pS=w?[[S[0]+R,280],[ph.x-ph.w/2,280]]:[[300,64+R+f+14],[300,ph.y],[ph.x+ph.w/2,ph.y]];
+  const pR=w?[[ph.x+ph.w/2,280],[r.x-r.w/2,280]]:[[200,ph.y+ph.h/2],[200,r.y-r.h/2]];
+  const pD=[[r.x,r.y+r.h/2],[d.x,d.y-d.h/2]];
+  s+=WI(pS,k(t,2.0,2.5));s+=FLOW(pR,t,4.5,5.0);s+=FLOW(pD,t,5.5,6.1);
+  s+=GU(gx,gy,R);
+  s+=PO(S[0],S[1],pp(t,0),PE(S[0],S[1],R,'S')+T(S[0],S[1]+R+f+6,'Front desk',{sz:f,c:'m',w:500}));
+  const bo=k(t,1.6,1.9)*(1-k(t,2.8,3.1));
+  s+=w?BUB(g1,190,210,42,'A room for tonight?',f,true,bo):BUB(120,135,200,40,'A room for tonight?',f-1,false,bo);
+  const po=pp(t,2.0);
+  if(po>0){const fw=ph.w-30,fh=w?32:30,ys=w?[236,276,316]:[288,326,364],ty0=w?192:248,by=w?366:412;
+    const vals=[['Kamal Silva','Name',2.6,3.1],['10 to 11 Dec','Dates',3.2,3.7],['1 guest','Guests',3.8,4.1]];
+    let q=PHN(ph.x,ph.y,ph.w,ph.h)+T(ph.x,ty0,'New reservation',{sz:f-1});
+    vals.forEach((v,i)=>q+=FLD(ph.x,ys[i],fw,fh,TY(v[0],t,v[2],v[3]),v[1],f-1));
+    q+=BTN(ph.x,by,fw,w?34:32,'Save',t>=4.3,f-1);
+    q+=w?T(ph.x,ph.y+ph.h/2+f+10,'Staff app',{sz:f-1,c:'m',w:500}):T(ph.x,ph.y-ph.h/2-10,'Staff app',{sz:f-1,c:'m',w:500});
+    s+=PO(ph.x,ph.y,po,q)}
+  s+=PO(r.x,r.y,pp(t,4.8),ND(r.x,r.y,r.w,r.h,t>=5.0?[['Reservation',F],['B-2042 · Walk-in',f-2,'a',500]]:[['Reservation',F]],'bx go'));
+  s+=PO(d.x,d.y,pp(t,5.3),DBs(d.x,d.y,d.w,d.h,t>=6.1?[['Database',F],['+1 booking',f-2,'a',500]]:[['Database',F]]));
+  s+=PU(d.x,d.y,d.w,d.h,kl(t,6.1,6.9));
+  s+=T(w?150:110,w?385:150,'No reply email needed',{sz:f-1,c:'m',w:500,o:k(t,6.9,7.3)});
+  return s}},
+
+{n:'Admin sees it all',d:7,cap:[[0,'Both reservations are now in the same database.'],[1,'The admin panel lists every reservation in one place.'],[4,'The Source column shows how each one came in: website or walk-in.'],[5.6,'Admins can change or cancel any of them.']],
+draw(t,L){const {w,F,f}=L;let s='';
+  const d=w?{x:130,y:285,w:150,h:110}:{x:200,y:75,w:150,h:90};
+  const a=w?{x:600,y:285,w:620,h:280}:{x:200,y:350,w:372,h:260};
+  const p=w?[[d.x+d.w/2,285],[a.x-a.w/2,285]]:[[200,d.y+d.h/2],[200,a.y-a.h/2]];
+  s+=WI(p,k(t,1.0,1.8));s+=DOT(p,k(t,1.0,1.8));s+=DOT(p,k(t,2.2,3.0));
+  s+=PO(d.x,d.y,pp(t,0),DBs(d.x,d.y,d.w,d.h,[['Database',F]]));
+  const ao=pp(t,.3);
+  if(ao>0){const al=a.x-a.w/2,at=a.y-a.h/2,fs=f-1;let q=BRW(a.x,a.y,a.w,a.h,w?'Admin panel · Reservations':'Admin panel',1,F);
+    const cols=w?[[al+24,'Booking',0],[al+130,'Guest',1],[al+290,'Dates',2],[al+420,'Source',3],[al+520,'Status',4]]:[[al+16,'Guest',1],[al+156,'Dates',2],[al+276,'Source',3]];
+    const rows=[['B-2039','Nadia Fernando','8 to 10 Dec','Website','Checked in',0],['B-2041','Maya Perera','10 to 12 Dec','Website','Confirmed',1.8],['B-2042','Kamal Silva','10 to 11 Dec','Walk-in','Confirmed',3.0]];
+    const hy=at+66,rh=50,sc=cols.find(c=>c[2]===3);
+    const ho=k(t,4,4.5);
+    if(ho>0)q+=`<rect class="hl" x="${r1(sc[0]-12)}" y="${r1(hy-24)}" width="${w?96:92}" height="${14+rh*3+24}" rx="8"${OP(ho)}/>`;
+    cols.forEach(c=>q+=T(c[0],hy,c[1],{sz:fs-1,c:'m',a:'start'}));
+    q+=`<line class="ru" x1="${r1(al+12)}" y1="${r1(hy+14)}" x2="${r1(al+a.w-12)}" y2="${r1(hy+14)}" stroke-width="1.2"/>`;
+    rows.forEach((rw,i)=>{const o=rw[5]===0?1:k(t,rw[5],rw[5]+.4);if(o<=0)return;const cy=hy+14+rh*i+rh/2-(1-o)*8,base=cy+fs*.35;
+      const fl=rw[5]>0&&t>=rw[5]?1-kl(t,rw[5]+.4,rw[5]+1.8):0;
+      let rr='';if(fl>0)rr+=`<rect class="hl" x="${r1(al+8)}" y="${r1(cy-rh/2+3)}" width="${r1(a.w-16)}" height="${rh-6}" rx="6"${OP(fl)}/>`;
+      cols.forEach(c=>rr+=T(c[0],base,rw[c[2]],{sz:fs,a:'start',w:c[2]===0?600:500,c:c[2]===3&&ho>0?'a':'t'}));
+      if(i<2)rr+=`<line class="ru" x1="${r1(al+12)}" y1="${r1(cy+rh/2)}" x2="${r1(al+a.w-12)}" y2="${r1(cy+rh/2)}" stroke-width="1"/>`;
+      q+=`<g${OP(o)}>${rr}</g>`});
+    s+=PO(a.x,a.y,ao,q)}
+  return s}},
+
+{n:'Check in and get a room',d:10,cap:[[0,'Check-in day. G arrives at the front desk.'],[1.2,'Staff open the booking in the staff app and see every room.'],[2.6,'Available rooms light up. Occupied rooms are grey.'],[4.2,'Staff pick Villa 7 for G.'],[5.0,'G is checked in, so Villa 7 turns occupied.'],[5.8,'G goes to Villa 7.'],[7.9,'The admin panel sees the change at the same moment.']],
+draw(t,L){const {w,F,f,R}=L;let s='';
+  const ph=w?{x:215,y:280,w:160,h:260}:{x:265,y:150,w:150,h:230};
+  const cols=w?4:3,cw=w?104:100,chh=w?66:58,gx=w?14:16,gyp=w?14:12,x0=w?430:34,y0=w?150:305;
+  const cell=i=>{const c=(i-1)%cols,r=Math.floor((i-1)/cols);return {x:x0+c*(cw+gx)+cw/2,y:y0+r*(chh+gyp)+chh/2}};
+  const occ=new Set([1,2,3,5,8,10,11]);
+  const ad=w?{x:815,y:72,w:190,h:56}:{x:200,y:652,w:240,h:50};
+  const pA=w?[[ph.x,ph.y-ph.h/2],[ph.x,72],[ad.x-ad.w/2,72]]:[[ph.x+ph.w/2,150],[386,150],[386,652],[ad.x+ad.w/2,652]];
+  const v7=cell(7);
+  const corner=w?[v7.x-cw/2+4,v7.y-chh/2+4]:[v7.x+cw/2-4,v7.y-chh/2+4];
+  const gap=w?v7.x-cw/2-gx/2:v7.x+cw/2+gx/2;
+  const pG=w?[[70,280],[70,470],[gap,470],[gap,corner[1]],corner]:[[70,150],[70,268],[gap,268],[gap,corner[1]],corner];
+  s+=FLOW(pA,t,7.9,8.5);
+  s+=T(x0,y0-16,'Rooms',{sz:f,c:'m',a:'start',o:k(t,1.2,1.6)});
+  for(let i=1;i<=12;i++){const o=k(t,1.2+i*.04,1.5+i*.04);if(o<=0)continue;const {x,y}=cell(i);let c,st,sc='m',tc='t';
+    if(i===7&&t>=4.2){c='bx go';st=t<5?'Selected':'Occupied';sc='a'}
+    else if(occ.has(i)){c='bx gr';st='Occupied';tc='m'}
+    else{c='bx on';st='Available'}
+    let q='';const lit=!occ.has(i)&&t>=2.6&&t<4.2;
+    if(lit){const gl=.55+.45*Math.sin((t-2.6)*5);q+=RC(x,y,cw+10,chh+10,'pl',14,gl*k(t,2.6,2.9));c='bx go'}
+    q+=RC(x,y,cw,chh,c,10)+LN(x,y,[['Villa '+i,f-1,tc],[st,f-3,sc,500]],{gap:4});
+    s+=`<g${OP(o)}>${q}</g>`}
+  s+=RING(v7.x,v7.y,10,kl(t,4.2,4.8),'pl',40);
+  const lg=k(t,1.6,2.0);
+  if(lg>0){const ly=w?420:600;const it=w?[[430,'gr','Occupied'],[560,'on','Available'],[690,'go',"G's room"]]:[[34,'gr','Occupied'],[150,'on','Available'],[270,'go',"G's room"]];
+    let q='';it.forEach(([x,c,tx])=>{q+=`<rect class="bx ${c}" x="${x}" y="${ly-12}" width="16" height="16" rx="4"/>`+T(x+24,ly+1,tx,{sz:f-2,c:'m',a:'start',w:500})});s+=`<g${OP(lg)}>${q}</g>`}
+  const po=pp(t,.5);
+  if(po>0){const pt=ph.y-ph.h/2,fw=ph.w-30;const Y=w?{ti:pt+42,nm:pt+80,sb:pt+102,rl:pt+142,fd:pt+166,bt:pt+222}:{ti:pt+36,nm:pt+68,sb:pt+88,rl:pt+118,fd:pt+140,bt:pt+194};
+    let q=PHN(ph.x,ph.y,ph.w,ph.h)+T(ph.x,Y.ti,'Check in',{sz:f})+T(ph.x,Y.nm,'Maya Perera',{sz:f-1})+T(ph.x,Y.sb,'B-2041 · 2 guests',{sz:f-3,c:'m',w:500})+T(ph.x-fw/2,Y.rl,'Room',{sz:f-3,c:'m',a:'start',w:500});
+    q+=FLD(ph.x,Y.fd,fw,w?32:30,t>=4.2?'Villa 7':'',t>=1.2?'Choose a room':'',f-2,t>=4.2?'bx go':'bx on');
+    q+=BTN(ph.x,Y.bt,fw,w?34:32,t>=5?'Checked in':'Check in',t>=5,f-2);
+    s+=PO(ph.x,ph.y,po,q)}
+  s+=PO(ad.x,ad.y,pp(t,7.7),ND(ad.x,ad.y,ad.w,ad.h,t>=8.5?[['Admin panel',f],['Villa 7 · checked in',f-3,'a',500]]:[['Admin panel',f]],t>=8.5?'bx go':'bx on'));
+  let gp,gr;
+  if(t<5.8){gp=[70-110*(1-k(t,0,.8)),w?280:150];gr=R}else{gp=along(pG,k(t,5.8,7.4));gr=R+(10-R)*k(t,5.8,6.2)}
+  s+=GU(gp[0],gp[1],gr);
+  return s}},
+
+{n:'Scan the QR in the room',d:8,cap:[[0,'Inside Villa 7 there is a QR code.'],[1,'G scans it with a phone camera.'],[2.4,'The menu opens, already linked to Villa 7. No app, no login.'],[3.4,'G picks the food.'],[5.3,'And places the order.'],[6.4,'The code only works while G is checked in.']],
+draw(t,L){const {w,F,f,R}=L;let s='';
+  const rm=w?{x:260,y:280,w:440,h:420}:{x:200,y:140,w:370,h:240};
+  const G0=w?[140,330]:[95,160];
+  const q0=w?[360,290,96]:[290,135,84];
+  const ph=w?{x:730,y:280,w:230,h:410}:{x:200,y:475,w:230,h:390};
+  const pl=ph.x-ph.w/2,pt=ph.y-ph.h/2,pr=ph.x+ph.w/2;
+  const Y=w?{h1:pt+48,h2:pt+70,i0:pt+120,st:58,cart:pt+330,bt:pt+372}:{h1:pt+46,h2:pt+66,i0:pt+112,st:56,cart:pt+300,bt:pt+346};
+  s+=PO(rm.x,rm.y,pp(t,0),RC(rm.x,rm.y,rm.w,rm.h,'bx on',18)+T(rm.x-rm.w/2+24,rm.y-rm.h/2+36,'Villa 7',{sz:F,a:'start'}));
+  s+=PO(G0[0],G0[1],pp(t,.2),GU(G0[0],G0[1],R));
+  s+=PO(q0[0],q0[1],pp(t,.4),QRc(q0[0],q0[1],q0[2])+T(q0[0],q0[1]+q0[2]/2+8+f+6,'QR code',{sz:f,c:'m',w:500}));
+  s+=T(q0[0],q0[1]+q0[2]/2+8+2*f+16,'Only while checked in',{sz:f-2,c:'a',w:500,o:k(t,6.4,6.8)});
+  const bo=k(t,1.0,1.3)*(1-k(t,2.2,2.5));
+  if(bo>0){const qs=q0[2]/2+8;const poly=w?[[q0[0]+qs,q0[1]-qs],[q0[0]+qs,q0[1]+qs],[pl,ph.y+120],[pl,ph.y-120]]:[[q0[0]-qs,q0[1]+qs],[q0[0]+qs,q0[1]+qs],[ph.x+80,pt],[ph.x-80,pt]];
+    s+=`<polygon class="beam" points="${pts(poly)}" opacity="${(bo*.14).toFixed(2)}"/>`;
+    const sy=q0[1]+Math.sin((t-1)*6)*(q0[2]/2);s+=`<line class="e go" x1="${q0[0]-q0[2]/2}" y1="${r1(sy)}" x2="${q0[0]+q0[2]/2}" y2="${r1(sy)}"${OP(bo)}/>`}
+  const po=pp(t,.5);
+  if(po>0){let q=PHN(ph.x,ph.y,ph.w,ph.h);
+    const cam=1-k(t,2.3,2.6),menu=k(t,2.4,2.8);
+    if(cam>0){const cx=ph.x,cy=ph.y-20,hs=55,bl=18;let p='';[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const x=cx+sx*hs,y=cy+sy*hs;p+=`M${x} ${y-sy*bl}V${y}H${x-sx*bl}`});
+      q+=`<g${OP(cam)}><path class="e on" d="${p}"/>${T(cx,cy+hs+34,'Point at the QR',{sz:f-2,c:'m',w:500})}${t>=1.9?`<path class="e go" stroke-width="3.5" d="M${cx-16} ${cy}l11 11l22 -24"/>`:''}</g>`}
+    if(menu>0){const items=[['Rice and curry','LKR 1,800',3.4],['Chicken kottu','LKR 1,500',null],['King coconut','LKR 400',4.2]];
+      let m=T(ph.x,Y.h1,'Menu',{sz:F})+T(ph.x,Y.h2,'for Villa 7',{sz:f-2,c:'a',w:500});
+      items.forEach((it,i)=>{const y=Y.i0+i*Y.st;m+=T(pl+18,y-3,it[0],{sz:f-1,a:'start'})+T(pl+18,y+f-1,it[1],{sz:f-3,c:'m',a:'start',w:500});
+        const bx=pr-30,by=y+3,on=it[2]!=null&&t>=it[2];
+        m+=`<circle class="bx ${on?'fl':'on'}" cx="${bx}" cy="${by}" r="14"/>`+T(bx,by+(on?5:6.5),on?'1':'+',{sz:on?f-1:20,c:on?'b':'t'});
+        if(it[2]!=null)m+=RING(bx,by,14,kl(t,it[2],it[2]+.5),'pl',16);
+        if(i<2)m+=`<line class="ru" x1="${pl+14}" y1="${y+Y.st/2+4}" x2="${pr-14}" y2="${y+Y.st/2+4}" stroke-width="1"/>`});
+      const n=(t>=3.4)+(t>=4.2);
+      if(n)m+=T(ph.x,Y.cart,n===1?'1 item · LKR 1,800':'2 items · LKR 2,200',{sz:f-1});
+      m+=BTN(ph.x,Y.bt,ph.w-40,w?40:38,t>=5.3?'Order placed':'Place order',t>=5.3,f-1);
+      q+=`<g${OP(menu)}>${m}</g>`}
+    s+=PO(ph.x,ph.y,po,q)}
+  const tf=k(t,5.9,7.0);
+  if(tf>0&&tf<1){const x=w?ph.x+tf*340:ph.x,y=w?Y.bt:Y.bt+tf*160;s+=RC(x,y,120,36,'bx go',8)+T(x,y+(f-2)*.35,'Order F-301',{sz:f-2})}
+  return s}},
+
+{n:'Alert and bill',d:9,cap:[[0,'The order arrives.'],[1,'It is saved in the database.'],[2,"An alert buzzes on the cook's phone and the waiter's phone."],[4.4,'A food bill is made for this order.'],[6,'It stays apart from the room bill. Food money goes to the restaurant, room money to the hotel.']],
+draw(t,L){const {w,F,f}=L;let s='';
+  const ox=w?150-200*(1-k(t,0,.6)):200,oy=w?280:85-160*(1-k(t,0,.6));
+  const db=w?{x:490,y:85,w:150,h:64}:{x:210,y:215,w:170,h:60};
+  const ck=w?{x:570,y:200,w:300,h:62}:{x:215,y:318,w:300,h:58};
+  const wt=w?{x:570,y:300,w:300,h:62}:{x:215,y:402,w:300,h:58};
+  const fb=w?{x:520,y:450,w:200,h:92}:{x:108,y:555,w:160,h:96};
+  const rb=w?{x:800,y:450,w:200,h:92}:{x:292,y:555,w:160,h:96};
+  const st=w?[[260,280],[330,280]]:[[35,85],[18,85]];
+  const to=b=>w?[...st,[330,b.y],[b.x-b.w/2,b.y]]:[...st,[18,b.y],[b.x-b.w/2,b.y]];
+  const pFb=w?to(fb):[...st,[18,470],[fb.x,470],[fb.x,fb.y-fb.h/2]];
+  s+=FLOW(to(db),t,1.0,1.7);s+=FLOW(to(ck),t,2.0,2.6,'al');s+=FLOW(to(wt),t,2.0,2.6,'al');s+=FLOW(pFb,t,4.4,5.0);
+  s+=ND(ox,oy,w?220:330,w?184:130,w?[['Order F-301',F],['Villa 7',f-1,'a',500],['1 × Rice and curry',f-2,'m',500],['1 × King coconut',f-2,'m',500],['LKR 2,200',f]]:[['Order F-301 · Villa 7',F],['Rice and curry, King coconut',f-2,'m',500],['LKR 2,200',f]],'bx on',k(t,0,.4));
+  s+=PO(db.x,db.y,pp(t,.8),DBs(db.x,db.y,db.w,db.h,[['Database',f]]));
+  s+=PU(db.x,db.y,db.w,db.h,kl(t,1.7,2.4));
+  const ban=(b,title,t0)=>{const on=t>=t0,sh=on&&t<t0+1?Math.sin((t-t0)*45)*3*(1-(t-t0)):0,l=b.x-b.w/2,rx=b.x+b.w/2-26;
+    return `<g transform="translate(${r1(sh)} 0)">${RC(b.x,b.y,b.w,b.h,on?'bx al':'bx on',12)}${LN(l+18,b.y,on?[[title,f-1],['New order · Villa 7',f-2,'w',500]]:[[title,f-1],['No new alerts',f-2,'m',500]],{a:'start',gap:4})}<circle class="bx ${on?'wf':'on'}" cx="${rx}" cy="${b.y}" r="7"/>${on?RING(rx,b.y,7,((t-t0)%1.2)/1.2,'plw',14):''}</g>`};
+  s+=PO(ck.x,ck.y,pp(t,1.6),ban(ck,"Cook's phone",2.6));
+  s+=PO(wt.x,wt.y,pp(t,1.7),ban(wt,"Waiter's phone",2.6));
+  s+=PO(fb.x,fb.y,pp(t,4.9),ND(fb.x,fb.y,fb.w,fb.h,[['Food bill F-301',f],['LKR 2,200',f-1,'t',500],['Restaurant',f-2,'a',500]],'bx go'));
+  s+=PO(rb.x,rb.y,pp(t,6.0),ND(rb.x,rb.y,rb.w,rb.h,[['Room bill R-2041',f],['Villa 7 · 2 nights',f-1,'t',500],['Hotel',f-2,'a',500]],'bx on'));
+  const dv=k(t,6.3,6.8);
+  if(dv>0){const dx=w?660:200,y1=w?404:510,y2=w?496:600;s+=`<line class="e on da" x1="${dx}" y1="${y1}" x2="${dx}" y2="${r1(y1+(y2-y1)*dv)}"/>`+T(dx,w?388:630,'kept apart',{sz:f-2,c:'m',w:500,o:dv})}
+  return s}},
+
+{n:'Order status',d:9,cap:[[0,'G can follow the order live.'],[.5,'Ordered: the kitchen has it.'],[2.3,'Preparing: the cook taps one button in the staff app.'],[4.2,'On the way: the waiter carries it to Villa 7.'],[6.6,"Delivered. G's screen updated at every step."]],
+draw(t,L){const {w,F,f}=L;let s='';
+  const ST=['Ordered','Preparing','On the way','Delivered'],TS=[.5,2.3,4.2,6.6];
+  const ty=w?110:70,xs=w?[180,400,620,840]:[55,148,252,345];
+  const cur=TS.filter(x=>t>=x).length-1;
+  let tr=`<line class="e dim" x1="${xs[0]}" y1="${ty}" x2="${xs[3]}" y2="${ty}"/>`;
+  let px=xs[0];for(let i=1;i<4;i++)px=Math.max(px,xs[i-1]+(xs[i]-xs[i-1])*k(t,TS[i]-.5,TS[i]));
+  if(t>=TS[0]&&px>xs[0])tr+=`<line class="e go" x1="${xs[0]}" y1="${ty}" x2="${r1(px)}" y2="${ty}"/>`;
+  xs.forEach((x,i)=>{const done=t>=TS[i];tr+=`<circle class="bx ${done?'fl':'on'}" cx="${x}" cy="${ty}" r="${done?12:10}"/>`+T(x,ty+(w?42:36),ST[i],{sz:w?f:f-2,c:done?'t':'m'});
+    if(i===cur)tr+=RING(x,ty,12,((t-TS[i])%1.4)/1.4,'pl',14)});
+  s+=`<g${OP(k(t,0,.4))}>${tr}</g>`;
+  const kt=w?{x:190,y:370,w:170,h:76}:{x:200,y:230,w:200,h:70};
+  const vl=w?{x:790,y:370,w:190,h:76}:{x:200,y:590,w:210,h:70};
+  const p=w?[[kt.x+kt.w/2,370],[vl.x-vl.w/2,370]]:[[200,kt.y+kt.h/2],[200,vl.y-vl.h/2]];
+  s+=WI(p,k(t,.2,.8),'on');
+  const ksub=t<.5?'Waiting':t<2.3?'New order':t<4.2?'Cooking':'Handed over';
+  s+=PO(kt.x,kt.y,pp(t,0),ND(kt.x,kt.y,kt.w,kt.h,[['Kitchen',F],[ksub,f-2,'a',500]],t>=.5&&t<4.2?'bx go':'bx on'));
+  s+=PO(vl.x,vl.y,pp(t,.1),ND(vl.x,vl.y,vl.w,vl.h,[['Villa 7',F],['Status: '+(cur>=0?ST[cur]:'waiting'),f-2,'a',500]],t>=6.6?'bx go':'bx on'));
+  const tf=kl(t,2.3,2.9);if(tf>0&&tf<1)s+=RC(kt.x,kt.y,kt.w+20*tf,kt.h+20*tf,'pl',10+10*tf,1-tf);
+  const vf=kl(t,6.6,7.2);if(vf>0&&vf<1)s+=RC(vl.x,vl.y,vl.w+20*vf,vl.h+20*vf,'pl',10+10*vf,1-vf);
+  const wo=pp(t,3.6);
+  if(wo>0){const wp=w?[[kt.x+kt.w/2+34,370],[vl.x-vl.w/2-34,370]]:[[200,kt.y+kt.h/2+34],[200,vl.y-vl.h/2-34]];const [x,y]=along(wp,k(t,4.2,6.4));
+    s+=PO(x,y,wo,PE(x,y,w?22:20,'W','bx go')+(w?T(x,y+46,'Waiter',{sz:f-2,c:'m',w:500}):T(x+30,y+5,'Waiter',{sz:f-2,c:'m',a:'start',w:500})))}
+  return s}},
+
+{n:'Check out',d:8,cap:[[0,'Check-out. The bills are still apart.'],[1.3,'The room bill is paid to the hotel.'],[2.8,'The food bill is paid to the restaurant.'],[3.9,'G leaves.'],[5,'Villa 7 is available again.'],[5.7,'Its QR code stops working until the next guest checks in.']],
+draw(t,L){const {w,F,f}=L;let s='';
+  const rb=w?{x:220,y:160,w:240,h:84}:{x:200,y:72,w:260,h:76};
+  const ho=w?{x:730,y:160,w:200,h:64}:{x:200,y:190,w:180,h:56};
+  const fb=w?{x:220,y:320,w:240,h:84}:{x:200,y:300,w:260,h:76};
+  const re=w?{x:730,y:320,w:200,h:64}:{x:200,y:420,w:180,h:56};
+  const p1=w?[[340,160],[630,160]]:[[200,110],[200,162]];
+  const p2=w?[[340,320],[630,320]]:[[200,338],[200,392]];
+  s+=FLOW(p1,t,1.3,2.3);s+=FLOW(p2,t,2.8,3.8);
+  s+=T(w?485:212,w?146:142,'room money',{sz:f-2,c:'m',w:500,a:w?'middle':'start',o:k(t,1.3,1.6)});
+  s+=T(w?485:212,w?306:371,'food money',{sz:f-2,c:'m',w:500,a:w?'middle':'start',o:k(t,2.8,3.1)});
+  const p1d=t>=2.3,p2d=t>=3.8;
+  s+=PO(rb.x,rb.y,pp(t,0),ND(rb.x,rb.y,rb.w,rb.h,[['Room bill R-2041',F-1],[p1d?'Paid':'Villa 7 · 2 nights',f-1,p1d?'a':'m',500]],p1d?'bx go':'bx on'));
+  s+=PO(fb.x,fb.y,pp(t,.1),ND(fb.x,fb.y,fb.w,fb.h,[['Food bill F-301',F-1],[p2d?'Paid':'LKR 2,200',f-1,p2d?'a':'m',500]],p2d?'bx go':'bx on'));
+  s+=PO(ho.x,ho.y,pp(t,.2),ND(ho.x,ho.y,ho.w,ho.h,[['Hotel',F]],p1d?'bx go':'bx on'));
+  s+=PO(re.x,re.y,pp(t,.3),ND(re.x,re.y,re.w,re.h,[['Restaurant',F]],p2d?'bx go':'bx on'));
+  s+=PU(ho.x,ho.y,ho.w,ho.h,kl(t,2.3,3.0));s+=PU(re.x,re.y,re.w,re.h,kl(t,3.8,4.5));
+  const v=w?{x:420,y:462,w:140,h:66}:{x:130,y:560,w:150,h:64};
+  const q=w?[620,462,62]:[300,560,60];
+  const av=t>=5;
+  s+=PO(v.x,v.y,pp(t,.4),ND(v.x,v.y,v.w,v.h,[['Villa 7',f],[av?'Available':'Occupied',f-3,av?'t':'a',500]],av?'bx on':'bx go'));
+  s+=PU(v.x,v.y,v.w,v.h,kl(t,5,5.7));
+  const cn=w?[v.x-v.w/2+4,v.y-v.h/2+4]:[v.x+v.w/2-4,v.y-v.h/2+4];
+  const pL=w?[cn,[cn[0]-50,cn[1]],[cn[0]-50,v.y+v.h/2+20],[-40,v.y+v.h/2+20]]:[cn,[cn[0]+18,cn[1]],[cn[0]+18,v.y+v.h/2+30],[-40,v.y+v.h/2+30]];
+  const gf=k(t,3.9,5.0);if(gf<1){const [x,y]=along(pL,gf);s+=PO(x,y,pp(t,.4),GU(x,y,10))}
+  const locked=t>=5.7;
+  s+=PO(q[0],q[1],pp(t,.5),`<g${OP(locked?1-.65*k(t,5.7,6.1):1)}>${QRc(q[0],q[1],q[2])}</g>`);
+  if(locked)s+=PO(q[0],q[1],pp(t,5.7),LOCK(q[0],q[1]));
+  s+=T(w?q[0]+q[2]/2+24:q[0],w?q[1]+5:q[1]+q[2]/2+8+f+4,locked?'QR locked':'QR code',{sz:f-1,c:locked?'a':'m',a:w?'start':'middle',w:500,o:k(t,.5,.9)});
+  return s}},
+
+{n:'Four apps, one database',d:7,cap:[[0,'That is the whole stay.'],[1.2,'Four apps share one database: the website, the staff app, the guest QR menu and the admin panel.'],[4.4,'Next, each part can be built and tested on its own.']],
+draw(t,L){const {w,F}=L;let s='';
+  s+=T(w?480:200,w?72:62,'Four apps, one database',{sz:w?28:22,p:1,o:k(t,0,.5)});
+  const d=w?{x:480,y:300,w:170,h:100}:{x:200,y:370,w:150,h:90};
+  const A=w?[['Website',190,190],['Staff app',770,190],['Guest QR menu',190,420],['Admin panel',770,420]]:[['Website',105,200],['Staff app',295,200],['Guest QR menu',105,540],['Admin panel',295,540]];
+  const aw=w?210:170,ah=w?60:54,dl=d.x-d.w/2,dr=d.x+d.w/2,dt=d.y-d.h/2,dbm=d.y+d.h/2;
+  A.forEach(([n,x,y],i)=>{const left=x<d.x,top=y<d.y;
+    const a=w?[left?x+aw/2:x-aw/2,y]:[x,top?y+ah/2:y-ah/2];
+    const b=w?[left?dl:dr,top?d.y-22:d.y+22]:[left?d.x-40:d.x+40,top?dt+3:dbm-3];
+    s+=WI([a,b],k(t,.8+i*.1,1.5+i*.1),'go',{two:true});
+    if(t>1.8){const ph=(t-1.8)/1.6+i*.27,fr=ph%1,dir=Math.floor(ph)%2;s+=DOT(dir?[b,a]:[a,b],ez(fr),5.5)}
+    s+=PO(x,y,pp(t,.3+i*.12),ND(x,y,aw,ah,[[n,F]]))});
+  s+=PO(d.x,d.y,pp(t,.1),DBs(d.x,d.y,d.w,d.h,[['Database',F]],'bx go'));
+  if(t>1.8)s+=PU(d.x,d.y,d.w,d.h,((t-1.8)%1.6)/1.6);
+  return s}}
+];
+
+/* ---------- player ---------- */
+const starts=[];let TOT=0;SC.forEach(sc=>{starts.push(TOT);TOT+=sc.d});
+const sv=$('sv'),stg=$('stg'),wrap=$('wrap'),rg=$('rg'),cap=$('cap'),chl=$('chl'),tmEl=$('tm'),ppB=$('pp'),big=$('big'),spB=$('sp');
+const fmt=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>'};
+const RATES=[1,2,.5];
+let L=null,time=0,playing=!reduce,started=!reduce,ri=0,last=0,lastCap=null,lastCh=-1;
+if(reduce)time=SC[0].d-.05;
+const hm=location.hash.match(/t=([\d.]+)/);if(hm){time=cl(+hm[1],0,TOT);playing=false;started=true}
+
+rg.max=TOT;
+$('tk').innerHTML=starts.slice(1).map(x=>`<i style="left:calc(${(x/TOT*100).toFixed(2)}% - 1px)"></i>`).join('');
+$('chap').innerHTML=SC.map((sc,i)=>`<li><button type="button" data-i="${i}"><span class="n">${i+1}</span><span class="nm">${sc.n}</span><span class="tc">${fmt(starts[i])}</span></button></li>`).join('');
+const chBtns=[...document.querySelectorAll('#chap button')];
+
+const sceneAt=x=>{for(let j=0;j<SC.length;j++)if(x<starts[j]+SC[j].d)return j;return SC.length-1};
+function updBtn(){ppB.innerHTML=playing?ICON.pause:ICON.play;ppB.setAttribute('aria-label',playing?'Pause':'Play');
+  const ended=time>=TOT-.001;big.classList.toggle('show',!playing&&(!started||ended));$('bigT').textContent=ended?'Replay':'Play'}
+function render(){if(!L)return;
+  const x=Math.min(time,TOT-.001),i=sceneAt(x),lt=x-starts[i],sc=SC[i];
+  let op=1;if(playing){op=Math.min(1,lt/.35);if(i<SC.length-1)op=Math.min(op,(sc.d-lt)/.25)}
+  sv.innerHTML=DEFS+`<g${OP(cl(op))}>${sc.draw(lt,L)}</g>`;
+  let c;if(reduce&&!playing)c=sc.cap.map(q=>q[1]).join(' ');else{c=sc.cap[0][1];for(const q of sc.cap)if(lt>=q[0])c=q[1]}
+  if(c!==lastCap){cap.textContent=c;lastCap=c}
+  if(i!==lastCh){chl.textContent=`${i+1} of ${SC.length} · ${sc.n}`;chBtns.forEach((b,j)=>{if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});lastCh=i}
+  rg.value=time;tmEl.textContent=`${fmt(time)} / ${fmt(TOT)}`}
+function play(){if(time>=TOT-.001)time=0;playing=true;started=true;updBtn()}
+function pause(){playing=false;updBtn();render()}
+function toggle(){playing?pause():play()}
+function frame(now){const dt=last?Math.min(.1,(now-last)/1000):0;last=now;
+  if(playing){time+=dt*RATES[ri];if(time>=TOT){time=TOT;playing=false;updBtn()}render()}
+  requestAnimationFrame(frame)}
+function setLayout(){const W=wrap.clientWidth;const nl=W>=760?LW:LT;if(nl!==L){L=nl;stg.classList.toggle('tall',!L.w);sv.setAttribute('viewBox',`0 0 ${L.VW} ${L.VH}`);sv.style.aspectRatio=`${L.VW} / ${L.VH}`}render()}
+
+ppB.addEventListener('click',toggle);
+big.addEventListener('click',e=>{e.stopPropagation();play()});
+stg.addEventListener('click',toggle);
+spB.addEventListener('click',()=>{ri=(ri+1)%RATES.length;spB.textContent=(RATES[ri]===.5?'0.5':RATES[ri])+'×'});
+rg.addEventListener('input',()=>{time=+rg.value;started=true;updBtn();render()});
+chBtns.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;started=true;
+  if(reduce){time=starts[i]+SC[i].d-.05;playing=false}else{time=starts[i];playing=true}updBtn();render()}));
+document.addEventListener('keydown',e=>{if(e.target!==document.body)return;
+  if(e.key===' '||e.key==='k'){e.preventDefault();toggle()}
+  else if(e.key==='ArrowRight'){time=Math.min(TOT,time+5);render()}
+  else if(e.key==='ArrowLeft'){time=Math.max(0,time-5);render()}});
+new ResizeObserver(setLayout).observe(wrap);
+updBtn();setLayout();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
